@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"lib": ["ES2023"], "types": [], "skipLibCheck": false},
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/views", "src/adapters", "src/main.ts"]
+}
