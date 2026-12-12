@@ -11,7 +11,7 @@ export type View='map'|'grid'|'cell'|'trace'|'circuit'|'optics'|'scene'
 export type Focus={view:View,node:string,ref:PixelRef,scope:Scope}
 export type Step='previous'|'tick'|'event'|'row'|'scan'|'send'|'latch'|'response'
 export type Snapshot=ReturnType<Lab['project']>
-const focusFor=(a:Assembly):Focus=>({view:'map',node:a+'.display.panel',ref:{...origin,channel:1,panel:a+'.display.panel'},scope:'model'})
+const focusFor=(a:Assembly):Focus=>({view:a==='desk'?'scene':'map',node:a+'.display.panel',ref:{...origin,channel:1,panel:a+'.display.panel'},scope:'model'})
 
 export class Lab {
   private history:History
@@ -161,3 +161,9 @@ export class Lab {
     })
   }
 }
+
+export function chargeFraction(tRC:number){
+  check(Number.isFinite(tRC)&&tRC>=0,'outOfRange')
+  return -Math.expm1(-tRC)
+}
+

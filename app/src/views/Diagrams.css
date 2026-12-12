@@ -1,0 +1,169 @@
+.diagrams {
+  width: 100%;
+  max-width: 790px;
+  margin: auto;
+  padding: 15px 20px;
+  container-type: inline-size;
+  color: #bed0e1;
+}
+.diagrams .dg-row,
+.diagrams .dg-links,
+.diagrams .dg-meter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.diagrams .dg-row > small,
+.diagrams .dg-row > code {
+  margin-left: auto;
+}
+.diagrams .dg-board {
+  margin: 16px 0;
+  display: grid;
+  grid-template-rows: 50px 50px;
+  grid-template-columns: repeat(4, 20.8%);
+  justify-content: space-between;
+  row-gap: 32px;
+  align-items: stretch;
+  position: relative;
+}
+.diagrams .dg-board svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.diagrams .dg-board button {
+  display: grid;
+  gap: 0;
+  padding: 5px 1px;
+  align-content: center;
+  border-color: currentColor;
+  font-size: clamp(11px, 3cqw, 14px);
+}
+.diagrams .dg-board button small {
+  font-size: clamp(10px, 2.7cqw, 12px);
+  color: inherit;
+}
+.diagrams .dg-board button[aria-pressed='true'] {
+  outline: 2px solid #e8f3ff;
+  outline-offset: 2px;
+  background: #1b3039;
+}
+.diagrams .dg-board button:nth-of-type(5) {
+  grid-column: span 2;
+}
+.diagrams .dg-board span {
+  margin: auto;
+  z-index: 1;
+  background: #10171e;
+  padding: 3px 4px;
+  font-size: 12px;
+}
+.diagrams .dg-bus,
+.diagrams .dg-supply {
+  color: #98a8bb;
+}
+.diagrams .dg-data .dg-bus,
+.diagrams .dg-meter code,
+.diagrams .dg-timing code {
+  color: #5de1c4;
+}
+.diagrams .dg-energy .dg-supply,
+.diagrams .dg-timing b,
+.diagrams output {
+  color: #ffbf78;
+}
+.diagrams .dg-detail {
+  border-left: 2px solid #5de1c4;
+  background: #18232e;
+  padding: 7px 10px;
+}
+.diagrams strong {
+  color: #eaf1f8;
+}
+.diagrams p {
+  margin: 9px 0;
+  color: #a6b8ca;
+}
+.diagrams .dg-timing {
+  margin: 12px 0;
+}
+.diagrams .dg-timing svg {
+  width: 100%;
+  height: 36px;
+  margin: 9px 0 4px;
+  background: #0d141c;
+}
+.diagrams .dg-links,
+.diagrams a {
+  font-size: 12px;
+}
+.diagrams .dg-meter {
+  margin-top: 10px;
+  font-size: 12px;
+  gap: 6px;
+}
+.diagrams .dg-meter code {
+  font-size: 13px;
+}
+.diagrams .dg-cut {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  max-width: 555px;
+  align-items: center;
+  margin: 10px auto;
+  gap: 12px;
+}
+.diagrams .dg-cut svg,
+.diagrams .dg-rc {
+  display: block;
+  width: 100%;
+}
+.diagrams .dg-cut button {
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  justify-content: flex-start;
+  border-color: transparent;
+  padding: 5px 7px;
+  font-size: clamp(11px, 3cqw, 13px);
+}
+.diagrams .dg-cut button:hover {
+  background: #1b2733;
+}
+.diagrams .dg-cut button[aria-pressed='true'] {
+  background: #16322e;
+  border-color: #255d50;
+}
+.diagrams .dg-rc {
+  max-width: 620px;
+  margin: 8px auto;
+}
+.diagrams .dg-slider {
+  font: 14px var(--mono);
+  margin: 10px 0 14px;
+}
+.diagrams .dg-slider input {
+  flex: 1;
+  padding: 0;
+  accent-color: #5de1c4;
+  cursor: pointer;
+}
+@container (width < 400px) {
+  .diagrams .dg-board button {
+    font-size: 10px;
+  }
+  .diagrams .dg-board span,
+  .diagrams .dg-board button small {
+    font-size: 9px;
+  }
+  .diagrams .dg-cut {
+    gap: 4px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .diagrams .dg-row > small {
+    display: none;
+  }
+}

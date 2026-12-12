@@ -1,4 +1,5 @@
-import {useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore,type ReactNode} from 'react'
+import {Diagrams} from './Diagrams'
+import {lazy,Suspense,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore,type ReactNode} from 'react'
 import {Activity,BookOpen,Box,ChevronLeft,ChevronRight,CircleHelp,CircuitBoard,CopyPlus,Cpu,Database,FastForward,GitFork,Grid2X2,Layers3,Lightbulb,Monitor,Pause,Play,RotateCcw,ScanLine,SkipBack,SkipForward,Sun,Unplug,Waypoints,ZoomIn,X} from 'lucide-react'
 import {Lab,type Snapshot,type View} from '../session'
 import {Chart} from './Chart'
@@ -6,8 +7,9 @@ import {Inspector} from './Inspector'
 import {Raster,color,type Props} from './Raster'
 import {Trace} from './Trace'
 import './app.css'
+const Scene=lazy(()=>import('./Scene'))
 const icons={source:Database,output:Cpu,link:Unplug,display:Monitor,rx:CircuitBoard,interface:CircuitBoard,panel:Grid2X2,light:Sun}
-const views:[View,string,typeof Box][]=[['map','Панель',Monitor],['grid','Сетка',Grid2X2],['cell','Ячейка',ZoomIn],['trace','Происхождение',Waypoints]]
+const views:[View,string,typeof Box][]=[['scene','3D',Box],['map','Панель',Monitor],['grid','Сетка',Grid2X2],['cell','Ячейка',ZoomIn],['trace','Происхождение',Waypoints],['circuit','Сигнал',CircuitBoard],['optics','Оптика',Lightbulb]]
 function Equipment({s,lab}:Props){
   const a=s.mode.assembly
   const part=s.parts.parts.find(v=>v.id===s.focus.node)!
@@ -90,7 +92,7 @@ function Stage({s,lab}:Props){
   return <main>
     <div className="tabs">
       <button className="back" title="Назад" aria-label="Назад" disabled={!s.canBack} onClick={()=>lab.back()}><ChevronLeft size={17}/></button>
-      {views.map(([view,name,Icon])=><button key={view} data-testid={'view-'+view} aria-pressed={view===f.view} onClick={()=>lab.select({view})}><Icon size={15}/>{name}</button>)}
+      {views.filter(([id])=>id!=='scene'||m.assembly==='desk').map(([view,name,Icon])=><button key={view} data-testid={'view-'+view} aria-pressed={view===f.view} onClick={()=>lab.select({view})}><Icon size={15}/>{name}</button>)}
     </div>
     <div className="crumb row">
       <span>{m.assembly==='desk'?'U2724D':'2232'}</span><ChevronRight size={13}/><span>{ref.x}, {ref.y}</span><ChevronRight size={13}/><b>{'RGB'[ref.channel]}</b>
@@ -98,7 +100,7 @@ function Stage({s,lab}:Props){
       {(['model','device'] as const).map(scope=><button key={scope} aria-pressed={f.scope===scope} onClick={()=>lab.select({scope})}>{scope==='model'?'Модель':'Устройство'}</button>)}
     </div>
     <div className="work">
-      {f.view==='trace'?<Trace s={s} lab={lab}/>:<Raster s={s} lab={lab}/>}
+      {f.view==='scene'?<Suspense fallback={<p>Загрузка сцены…</p>}><Scene s={s} lab={lab}/></Suspense>:f.view==='circuit'||f.view==='optics'?<Diagrams s={s} lab={lab}/>:f.view==='trace'?<Trace s={s} lab={lab}/>:<Raster s={s} lab={lab}/>}
     </div>
     <div className="wire">
       <div><small>Готовый кадр</small><span><i style={{background:color(r.latest)}}/>{s.latest.frame} · {r.latest.join(' ')}</span></div>
@@ -128,6 +130,7 @@ export function App({lab}:{lab:Lab}){
       <div className="mark"><Layers3 size={22} strokeWidth={2.2}/></div>
       <strong>Inside the Computer</strong><span className="divider"/> <span className="name">Лаборатория дисплея</span>
       <div className="grow"/>
+      <small className="hypothesis">{s.mode.assembly==='desk'?'Учебный тракт после входа HDMI':'Учебный режим 60 Гц'}</small>
       <span className="badge">{s.mode.width} × {s.mode.height} · RGB8</span>
       <button onClick={()=>setHelp(true)}><CircleHelp size={16}/>Справка</button>
     </header>

@@ -103,3 +103,8 @@ dialog::backdrop{background:#02060aab}
 @media(max-width:1110px){.panes{grid-template-columns:190px minmax(0,1fr) 278px}.wire>div{padding:0 7px}.wire span{font-size:12px}.tabs{gap:0;padding:0 4px}.tabs button{padding:12px 6px}.chart{padding:10px}.jump{gap:4px}.jump button{padding:6px}.transport{gap:5px}.transport button{padding:6px}.transport .grow{display:none}.settings{padding:12px}.lab{min-height:800px}}
 @media(max-width:950px){.lab{display:flex;height:auto;min-height:100vh;flex-direction:column}.panes{display:flex;flex-direction:column}.lab>header{min-height:54px;padding:0 12px;gap:8px}.equipment{order:3;display:grid;grid-template-columns:1fr 1fr}.work{min-height:350px}.inspector{order:2}.lab>header .divider,.lab>header .name,.lab>header .badge{display:none}footer{position:sticky;bottom:0;z-index:3;padding:8px}.transport{justify-content:center}.slider{margin:9px 0}.time{font-size:12px}.transport button,.transport select,.transport input{height:28px;font-size:12px}.wire{grid-template-columns:1fr 1fr;gap:8px}.chart .row{flex-wrap:wrap}.equipment>*{min-width:0}.status{flex-wrap:wrap}}
 @media(max-width:550px){.transport button{padding:4px}.work{min-height:260px}.equipment{display:block}.jump button{font-size:11px}.tabs button{font-size:12px}.chart .row small{font-size:10px}.transport form input{width:90px}.lab>header strong{font-size:15px}.content{padding:12px}.crumb{padding:8px}.row{flex-wrap:wrap}}
+
+.hypothesis{color:#c6a579}
+@media(max-width:1250px){.tabs button{padding:10px 6px;font-size:12px}.tabs{gap:0;flex-wrap:wrap}}
+@media(max-width:950px){.hypothesis{display:none}.tabs button{font-size:11px}}
+

@@ -35,3 +35,5 @@
 - V10–V12 DONE · [07 · 1A · V10–V12 DONE](sessions/2026-12-12-phase-1.md). Далее M00.
 
 - M00 DONE · [08 · 1B · M00 DONE](sessions/2026-12-12-phase-1.md). Далее M01.
+
+- M01–M03 DONE · [10 · 1B · M01–M03 DONE](sessions/2026-12-12-phase-1.md). Далее M04.
