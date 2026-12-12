@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, Component, type ReactNode
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Raycaster, Vector2, Vector3, PerspectiveCamera } from 'three'
 import { Box, Layers, RotateCcw, Expand } from 'lucide-react'
-import { MonitorModel } from './Monitor'
+import { MonitorModel, type ScreenMode } from './Monitor'
 import { Furniture } from './Furniture'
 import type { Props } from './Raster'
 import './scene.css'
@@ -12,10 +12,11 @@ type CameraMode = 'desk' | 'monitor' | 'open'
 export type CameraMemory = { mode: CameraMode; position?: [number, number, number] }
 type SceneProps = Props & { memory: CameraMemory } & {
   mode: CameraMode
+  display: ScreenMode
   reset: number
   onLost: (lost: boolean) => void
 }
-function World({ s, lab, mode, reset, onLost, memory }: SceneProps) {
+function World({ s, lab, mode, reset, onLost, memory, display }: SceneProps) {
   const { camera, gl, scene, size, invalidate } = useThree()
   const ref = useRef(s.focus.ref)
   ref.current = s.focus.ref
@@ -24,6 +25,7 @@ function World({ s, lab, mode, reset, onLost, memory }: SceneProps) {
   useLayoutEffect(() => invalidate(), [s.revision, invalidate])
   useLayoutEffect(() => {
     const orbit = new OrbitControls(camera, screen)
+    orbit.enabled = display === 'instrument'
     orbit.enablePan = false
     orbit.minDistance = 3
     orbit.maxDistance = 25
@@ -52,12 +54,17 @@ function World({ s, lab, mode, reset, onLost, memory }: SceneProps) {
       orbit.removeEventListener('change', redraw)
       orbit.dispose()
     }
-  }, [mode, gl, camera, screen, size.width, size.height, invalidate, reset, memory])
+  }, [mode, gl, camera, screen, size.width, size.height, invalidate, reset, memory, display])
   useEffect(() => {
     const down = new Vector2()
     const start = (e: PointerEvent) => down.set(e.clientX, e.clientY)
     function pick(e: PointerEvent) {
-      if (e.button !== 0 || down.distanceTo(new Vector2(e.clientX, e.clientY)) > 3) return
+      if (
+        display !== 'instrument' ||
+        e.button !== 0 ||
+        down.distanceTo(new Vector2(e.clientX, e.clientY)) > 3
+      )
+        return
       const r = screen.getBoundingClientRect()
       camera.updateMatrixWorld()
       const ray = new Raycaster()
@@ -103,7 +110,7 @@ function World({ s, lab, mode, reset, onLost, memory }: SceneProps) {
       screen.removeEventListener('webglcontextlost', lost)
       screen.removeEventListener('webglcontextrestored', restored)
     }
-  }, [camera, gl, scene, screen, lab, open, s.mode, onLost, invalidate])
+  }, [camera, gl, scene, screen, lab, open, s.mode, onLost, invalidate, display])
   useFrame(({ camera, gl, scene }) => {
     const mesh = scene.getObjectByName('addressable')
     if (!mesh) return
@@ -128,7 +135,7 @@ function World({ s, lab, mode, reset, onLost, memory }: SceneProps) {
       <directionalLight position={[-5, 1.8, 2]} intensity={1.45} color="#95c7ff" />
       <directionalLight position={[2, 4, -3]} intensity={2.1} color="#8fdcfd" />
       {mode === 'desk' && <Furniture />}
-      <MonitorModel s={s} open={open} />
+      <MonitorModel s={s} open={open} display={display} />
     </>
   )
 }
@@ -148,16 +155,22 @@ function NoScene({ lab }: Pick<Props, 'lab'>) {
     </div>
   )
 }
-class SafeCanvas extends Component<{ lab: Props['lab']; children: ReactNode }, { error: boolean }> {
+class SafeCanvas extends Component<{ fallback: ReactNode; children: ReactNode }, { error: boolean }> {
   state = { error: false }
   static getDerivedStateFromError() {
     return { error: true }
   }
   render() {
-    return this.state.error ? <NoScene lab={this.props.lab} /> : this.props.children
+    return this.state.error ? this.props.fallback : this.props.children
   }
 }
-export default function Scene({ s, lab, memory }: Props & { memory: CameraMemory }) {
+export default function Scene({
+  s,
+  lab,
+  memory,
+  display = 'instrument',
+  fallback = <NoScene lab={lab} />,
+}: Props & { memory: CameraMemory; display?: ScreenMode; fallback?: ReactNode }) {
   const [mode, setMode] = useState<CameraMode>(memory.mode)
   const [reset, setReset] = useState(0)
   const [lost, onLost] = useState(false)
@@ -166,17 +179,20 @@ export default function Scene({ s, lab, memory }: Props & { memory: CameraMemory
     gl?.getExtension('WEBGL_lose_context')?.loseContext()
     return !!gl
   })
-  if (!capable) return <NoScene lab={lab} />
+  if (!capable || (display !== 'instrument' && lost)) return fallback
   return (
     <div className="scene" data-testid="scene">
-      <SafeCanvas lab={lab}>
-        <Canvas
-          flat
-          frameloop="demand"
-          dpr={[1, 1.5]}
-          gl={{ antialias: true, alpha: true }}
-        >
-          <World s={s} lab={lab} mode={mode} reset={reset} onLost={onLost} memory={memory} />
+      <SafeCanvas fallback={fallback}>
+        <Canvas flat frameloop="demand" dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+          <World
+            s={s}
+            lab={lab}
+            mode={mode}
+            reset={reset}
+            onLost={onLost}
+            memory={memory}
+            display={display}
+          />
         </Canvas>
       </SafeCanvas>
       {lost && (
@@ -184,35 +200,39 @@ export default function Scene({ s, lab, memory }: Props & { memory: CameraMemory
           Контекст WebGL потерян. Ожидается восстановление.
         </div>
       )}
-      <div className="tools">
-        <button onClick={() => setMode('desk')} aria-pressed={mode === 'desk'}>
-          <Box size={14} />
-          Стол
-        </button>
-        <button onClick={() => setMode('monitor')} aria-pressed={mode === 'monitor'}>
-          <Expand size={14} />
-          Монитор
-        </button>
-        <button className="explode" onClick={() => setMode(mode === 'open' ? 'monitor' : 'open')}>
-          <Layers size={14} />
-          {mode === 'open' ? 'Собрать' : 'Разобрать'}
-        </button>
-        <button
-          title="Сброс камеры"
-          aria-label="Сброс камеры"
-          onClick={() => {
-            delete memory.position
-            setReset((n) => n + 1)
-          }}
-        >
-          <RotateCcw size={14} />
-        </button>
-      </div>
-      <div className="note">
-        {s.parts.parts.find((v) => v.id === s.focus.node)?.name} ·{' '}
-        {mode === 'open' ? 'условное расположение · N03' : 'учебная геометрия · N01, N03'}
-      </div>
-      <div className="physical">596,74 × 335,66 мм · активная область</div>
+      {display === 'instrument' && (
+        <>
+          <div className="tools">
+            <button onClick={() => setMode('desk')} aria-pressed={mode === 'desk'}>
+              <Box size={14} />
+              Стол
+            </button>
+            <button onClick={() => setMode('monitor')} aria-pressed={mode === 'monitor'}>
+              <Expand size={14} />
+              Монитор
+            </button>
+            <button className="explode" onClick={() => setMode(mode === 'open' ? 'monitor' : 'open')}>
+              <Layers size={14} />
+              {mode === 'open' ? 'Собрать' : 'Разобрать'}
+            </button>
+            <button
+              title="Сброс камеры"
+              aria-label="Сброс камеры"
+              onClick={() => {
+                delete memory.position
+                setReset((n) => n + 1)
+              }}
+            >
+              <RotateCcw size={14} />
+            </button>
+          </div>
+          <div className="note">
+            {s.parts.parts.find((v) => v.id === s.focus.node)?.name} ·{' '}
+            {mode === 'open' ? 'условное расположение · N03' : 'учебная геометрия · N01, N03'}
+          </div>
+          <div className="physical">596,74 × 335,66 мм · активная область</div>
+        </>
+      )}
     </div>
   )
 }

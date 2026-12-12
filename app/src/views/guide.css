@@ -1,0 +1,468 @@
+.lab.guide {
+  display: block;
+  min-height: 100dvh;
+  height: auto;
+  font-size: 16px;
+  background: radial-gradient(ellipse at 42% 14%, #122232, transparent 72%), #0a0f15;
+}
+.lab.guide > header {
+  padding: 0;
+  background: #0e151e;
+}
+.guide-bar,
+.guide-body {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+.guide-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+}
+.guide-bar button {
+  padding: 10px 15px;
+  font-size: 14px;
+  background: transparent;
+}
+.guide-body {
+  padding: clamp(28px, 6vh, 80px) 0 42px;
+}
+.guide-hero {
+  border-radius: 23px;
+  border: 1px solid #2a3848;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 56fr 44fr;
+  background: #111b26;
+  min-height: clamp(450px, 58vh, 560px);
+}
+.guide-visual {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(ellipse at 45% 37%, #2d4258, #172635 58%, #0d151e);
+}
+.guide-scene {
+  display: grid;
+  place-items: center;
+  position: relative;
+  pointer-events: none;
+}
+.guide-note {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #c6d6e5;
+  font-size: 13px;
+  padding: 5px 11px;
+  background: #08131fb8;
+  border-radius: 7px;
+}
+.guide-copy {
+  align-self: center;
+  padding: 38px clamp(28px, 3.8vw, 60px);
+}
+.guide-kicker {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #76e3c9;
+  font-size: 14px;
+  font-weight: 600;
+}
+.guide-kicker span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.guide-copy h1 {
+  font-size: clamp(31px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  margin: 16px 0;
+  text-wrap: balance;
+  outline: none;
+}
+.guide-copy p {
+  margin: 0 0 28px;
+  color: #c3d0dd;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.55;
+}
+.guide-next {
+  background: #69e5ca;
+  color: #062621;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 650;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 23px;
+}
+.guide-next:hover {
+  background: #9df7e0;
+}
+.guide-retry {
+  margin: 12px 0 -8px;
+  padding: 8px 0;
+  color: #b6c8d8;
+  font-size: 14px;
+  border: 0;
+  background: none;
+}
+.guide-retry:hover {
+  color: white;
+  background: none;
+}
+.guide-topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.guide-topics button {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #111a23;
+  border-color: #273645;
+}
+.guide-topics button > svg {
+  margin-left: auto;
+  color: #93a9be;
+}
+.guide-topics button[aria-current] {
+  background: #12292b;
+  border-color: #3e9a87;
+}
+.guide-topics button:hover,
+.guide-bar button:hover {
+  background: #1b2c39;
+}
+.guide-topics strong {
+  display: block;
+  font-size: 18px;
+}
+.guide-topics span {
+  display: block;
+  font-size: 14px;
+  color: #adbdcc;
+  margin-top: 3px;
+}
+.topic-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #0a1119;
+  border-radius: 14px;
+  color: #ffd67c;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.topic-art.point i {
+  height: 24px;
+  width: 6px;
+  border-radius: 4px;
+}
+.topic-art.rows {
+  flex-direction: column;
+}
+.topic-art.rows i {
+  height: 5px;
+  width: 26px;
+  background: #86baff;
+  border-radius: 2px;
+}
+.topic-art.rows i:nth-child(2) {
+  opacity: 0.7;
+}
+.topic-art.rows i:last-child {
+  opacity: 0.42;
+}
+.flat-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 78%;
+  border: 8px solid #10141a;
+  border-bottom-width: 15px;
+  border-radius: 9px;
+  background: #000;
+  box-shadow: 0 1px 3px #778ca5;
+}
+.flat-screen canvas {
+  width: 100%;
+  display: block;
+}
+.flat-screen i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: radial-gradient(white 22%, transparent 23%);
+}
+.flat-screen::after {
+  content: '';
+  position: absolute;
+  width: 28%;
+  height: 18%;
+  left: 36%;
+  top: 100%;
+  background: linear-gradient(90deg, transparent 37%, #9fb1bf 37%, #677889 63%, transparent 63%);
+  border-bottom: 6px solid #788998;
+}
+.mixture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 28px 3% 0;
+  text-align: center;
+}
+.mixture > div {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: 38%;
+  color: #cfdfec;
+}
+.mixture > svg {
+  margin-bottom: 45px;
+}
+.stripes,
+.mixed {
+  width: min(100%, 170px);
+  aspect-ratio: 1;
+}
+.stripes {
+  border-radius: 18px;
+  background: #0a1018;
+  padding: 7%;
+  display: flex;
+  gap: 6%;
+  box-shadow: 0 10px 40px #0004;
+}
+.stripes i {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+.stripes i span {
+  font:
+    13px 'Segoe UI',
+    sans-serif;
+  writing-mode: vertical-rl;
+}
+.mixed {
+  border-radius: 50%;
+  box-shadow: 0 0 50px -14px;
+}
+.stripe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.stripe-actions button {
+  background: #1b2937;
+  border-color: #415467;
+  font-size: 15px;
+  padding: 11px 13px;
+  border-radius: 9px;
+}
+.stripe-actions button:hover,
+.stripe-actions button[aria-pressed='true'] {
+  background: #2c4156;
+  border-color: #7896ac;
+  color: #fff;
+}
+.stripe-actions button i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.point i,
+.stripe-actions button i {
+  background: #ff676d;
+}
+.point i:nth-child(2),
+.stripe-actions button:nth-child(2) i {
+  background: #55df88;
+}
+.point i:last-child,
+.stripe-actions button:last-child i {
+  background: #649afa;
+}
+.light-pair,
+.scan-count {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 18px;
+  background: #0d1925;
+  align-items: center;
+}
+.light-pair span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.light-pair i {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #ffffff47;
+}
+.scan-count progress {
+  width: 32%;
+  accent-color: #ffa62b;
+}
+@media (min-width: 951px) and (max-width: 1280px) {
+  .lab > header .hypothesis {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .guide-topics button {
+    gap: 12px;
+    padding: 17px;
+  }
+  .guide-topics strong {
+    font-size: 16px;
+  }
+  .guide-hero {
+    grid-template-columns: 52fr 48fr;
+  }
+}
+@media (max-width: 850px) {
+  .guide-body {
+    max-width: 610px;
+    padding: 18px 0 26px;
+  }
+  .guide-hero {
+    display: block;
+    border-radius: 17px;
+  }
+  .guide-visual {
+    grid-template-rows: auto auto;
+  }
+  .guide-scene,
+  .mixture {
+    aspect-ratio: 1.58;
+  }
+  .guide-bar {
+    min-height: 60px;
+    gap: 8px;
+  }
+  .guide-bar button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .guide-copy {
+    padding: 24px;
+  }
+  .guide-copy h1 {
+    margin: 10px 0;
+    font-size: 29px;
+  }
+  .guide-copy p {
+    margin-bottom: 19px;
+    line-height: 1.45;
+  }
+  .guide-note {
+    top: 9px;
+    left: 9px;
+    font-size: 11px;
+  }
+  .guide-topics {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .guide-topics button {
+    padding: 12px 16px;
+  }
+  .topic-art {
+    width: 45px;
+    height: 45px;
+  }
+  .mixture > div {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .mixture {
+    gap: 3%;
+  }
+  .light-pair,
+  .scan-count {
+    padding: 12px 6px;
+    font-size: 13px;
+    gap: 9px;
+  }
+  .light-pair span {
+    gap: 6px;
+  }
+  .light-pair i {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 500px) {
+  .guide-copy {
+    padding: 21px 18px;
+  }
+  .guide-next {
+    width: 100%;
+    padding: 12px;
+  }
+  .stripe-actions {
+    gap: 5px;
+  }
+  .stripe-actions button {
+    flex: 1;
+    padding: 12px 4px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .mixture > div {
+    width: 42%;
+    font-size: 13px;
+  }
+  .guide-bar > svg {
+    width: 19px;
+  }
+  .guide-bar .grow {
+    display: none;
+  }
+  .guide-bar button {
+    margin-left: auto;
+    max-width: 49%;
+  }
+}
+@media (max-width: 370px) {
+  .stripe-actions button {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .guide-bar button svg,
+  .guide-bar > svg {
+    display: none;
+  }
+  .light-pair span {
+    flex-direction: column;
+  }
+}

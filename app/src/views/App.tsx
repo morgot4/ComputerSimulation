@@ -471,6 +471,7 @@ export function App({ lab }: { lab: Lab }) {
         <span className="badge">
           {s.mode.width} × {s.mode.height} · RGB8
         </span>
+        <button onClick={() => (location.hash = '')}>Простые опыты</button>
         <Lesson s={s} lab={lab} />
         <button onClick={() => setHelp(true)}>
           <CircleHelp size={16} />

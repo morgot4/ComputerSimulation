@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 test('M04 · diagnostic texture, gradient, template and RC', async ({ page: p }) => {
-  await p.goto('/')
+  await p.goto('/#lab')
   const field = (name: string) => p.getByLabel(name, { exact: true })
   const canvas = p.locator('.scene canvas')
   await expect(canvas).toHaveAttribute('data-assembly', 'closed')
@@ -44,7 +44,7 @@ test('M04 · diagnostic texture, gradient, template and RC', async ({ page: p })
   await expect(p.getByTestId('rc-fraction')).toContainText('63,21')
 })
 test('M05 · lesson and identical manual commands on Dell', async ({ page: p }) => {
-  await p.goto('/')
+  await p.goto('/#lab')
   const button = (name: string) => p.getByRole('button', { name, exact: true })
   await button('Урок').click()
   const next = p.getByTestId('next')
@@ -74,7 +74,7 @@ test('M05 · lesson and identical manual commands on Dell', async ({ page: p }) 
 })
 test('M05 · visibility change does not add hidden time', async ({ page: p }) => {
   await p.clock.install()
-  await p.goto('/')
+  await p.goto('/#lab')
   await p.getByLabel('Сборка', { exact: true }).selectOption('bench')
   await p.getByRole('button', { name: 'Пуск' }).click()
   await p.clock.runFor(90)

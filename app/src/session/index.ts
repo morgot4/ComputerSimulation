@@ -144,8 +144,7 @@ export class Lab {
       this.resetFocus()
     })
   }
-  experiment(pattern: Pattern | 'pixel', ms: number, fps = this.current.fps) {
-    const m = this.current.mode
+  experiment(pattern: Pattern | 'pixel', ms: number, fps = this.current.fps, m = this.current.mode) {
     const base = example(m, 'experiment-' + ++this.serial, fps, false)
     const colorProfile =
       ms === 2 ? 'synthetic-srgb-2ms-v1' : ms === 12 ? 'synthetic-srgb-12ms-v1' : 'synthetic-srgb-v1'

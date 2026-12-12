@@ -20,7 +20,8 @@ function Brick({ size, at, color, r = 0, metal = 0.16 }: Block) {
     </mesh>
   )
 }
-function Screen({ s }: { s: Snapshot }) {
+export type ScreenMode = 'instrument' | 'point' | 'light' | 'rows'
+function Screen({ s, display }: { s: Snapshot; display: ScreenMode }) {
   const { width: w, height: h } = s.mode
   const texture = useMemo(() => {
     const rgb = new Uint8Array(w * h * 3)
@@ -48,9 +49,29 @@ function Screen({ s }: { s: Snapshot }) {
     <>
       <mesh name="addressable" position-z={0.012}>
         <planeGeometry args={[W, H]} />
-        <meshBasicMaterial map={texture} toneMapped={false} />
+        <meshBasicMaterial
+          map={texture}
+          color={display === 'light' && !s.state.backlight ? '#000000' : '#ffffff'}
+          toneMapped={false}
+        />
       </mesh>
-      <group position={[x, y, 0.019]}>
+      {display === 'point' && (
+        <group position={[x, y, 0.023]}>
+          <mesh>
+            <ringGeometry args={[0.19, 0.28, 64]} />
+            <meshBasicMaterial color="#13253d" />
+          </mesh>
+          <mesh position-z={0.003}>
+            <ringGeometry args={[0.2, 0.26, 64]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+          <mesh position-z={0.003}>
+            <circleGeometry args={[0.075, 24]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        </group>
+      )}
+      <group visible={display === 'instrument'} position={[x, y, 0.019]}>
         <mesh>
           <ringGeometry args={[0.067, 0.084, 32]} />
           <meshBasicMaterial color="#5de1c4" />
@@ -65,7 +86,7 @@ function Screen({ s }: { s: Snapshot }) {
       <mesh
         position-y={H * (0.5 - (s.signal.signal.y + 0.5) / h)}
         position-z={0.016}
-        visible={s.signal.signal.de}
+        visible={display === 'instrument' && s.signal.signal.de}
       >
         <planeGeometry args={[W, 0.008]} />
         <meshBasicMaterial color="#46d8be" transparent opacity={0.6} />
@@ -115,7 +136,7 @@ function Board({ power = false }: { power?: boolean }) {
     </>
   )
 }
-export function MonitorModel({ s, open }: { s: Snapshot; open: boolean }) {
+export function MonitorModel({ s, open, display }: { s: Snapshot; open: boolean; display: ScreenMode }) {
   const selected = s.focus.node
   const invalidate = useThree((x) => x.invalidate)
   const root = useRef<T.Group>(null)
@@ -243,7 +264,7 @@ export function MonitorModel({ s, open }: { s: Snapshot; open: boolean }) {
         [W, H, 0.02],
         <>
           <Brick at={[0, 0, 0]} size={[W, H, 0.02]} color="#243540" />
-          <Screen s={s} />
+          <Screen s={s} display={display} />
         </>,
       )}
       {part(

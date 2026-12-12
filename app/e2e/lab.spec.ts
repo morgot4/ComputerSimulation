@@ -28,7 +28,7 @@ const errors: string[] = []
 test.beforeEach(async ({ page: p }) => {
   errors.length = 0
   p.on('pageerror', (err) => errors.push(err.message))
-  await p.goto('/')
+  await p.goto('/#lab')
   await expect(id(p, 'tick')).toHaveText('0')
   if ((await field(p, 'Сборка').inputValue()) !== 'bench') await field(p, 'Сборка').selectOption('bench')
 })

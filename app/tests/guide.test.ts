@@ -1,0 +1,56 @@
+import { expect, test } from 'vitest'
+import { Lab } from '../src/session'
+import { beginGuide, advanceGuide, mix, writtenRows } from '../src/session/guide'
+
+test('one marked point, three real mixtures and the original bench run remains available', () => {
+  const lab = new Lab()
+  const original = lab.snapshot().run
+  const lesson = beginGuide(lab)
+  expect(lab.snapshot().state.preview).toEqual([255, 255, 255])
+  const { run, focus } = lab.snapshot()
+  advanceGuide(lab, lesson)
+  expect(lab.snapshot().focus.view).toBe('cell')
+  for (const off of [0, 1, 2] as const) {
+    mix(lab, off)
+    const s = lab.snapshot()
+    expect(s.error).toBe('')
+    expect(s.run).toBe(run)
+    expect(s.focus.ref).toEqual(focus.ref)
+    expect(s.state.preview).toEqual([0, 1, 2].map((i) => (i === off ? 0 : 255)))
+    expect(s.state.held).toEqual(s.state.preview)
+  }
+  lab.open(original)
+  expect(lab.snapshot().mode.assembly).toBe('bench')
+})
+test('the same stored image goes dark and returns without a new frame', () => {
+  const lab = new Lab()
+  const l = beginGuide(lab, 'light')
+  const s = lab.snapshot()
+  const dark = advanceGuide(lab, l)
+  expect(lab.snapshot().state.held).toEqual(s.state.held)
+  expect(lab.snapshot().state.preview).toEqual([0, 0, 0])
+  advanceGuide(lab, dark)
+  expect(lab.snapshot().state.preview).toEqual(s.state.held)
+  expect(lab.snapshot().copyScreen).toBe(s.copyScreen)
+  expect(lab.snapshot().active).toBe(s.active)
+})
+test('the two images meet exactly between rows 719 and 720', () => {
+  const lab = new Lab()
+  const l = beginGuide(lab, 'rows')
+  const s = lab.snapshot()
+  const bytes = new Uint8Array(s.mode.height * s.mode.width * 3)
+  const read = (y: number) => Array.from(bytes.subarray(y * s.mode.width * 3, y * s.mode.width * 3 + 3))
+  s.copyScreen(bytes)
+  const old = read(720)
+  expect(writtenRows(s)).toBe(0)
+  const half = advanceGuide(lab, l)
+  lab.snapshot().copyScreen(bytes)
+  expect(writtenRows(lab.snapshot())).toBe(720)
+  expect(read(719)).toEqual([255, 166, 43])
+  expect(read(720)).toEqual(old)
+  advanceGuide(lab, half)
+  lab.snapshot().copyScreen(bytes)
+  expect(writtenRows(lab.snapshot())).toBe(1440)
+  expect(read(1439)).toEqual([255, 166, 43])
+  expect(lab.snapshot().error).toBe('')
+})

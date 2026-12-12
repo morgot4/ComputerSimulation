@@ -7,7 +7,7 @@ test('M01–M03 · real WebGL, camera, address, assembly and restore', async ({ 
   p.on('console', (msg) => {
     if (msg.type() === 'error') console.log(msg.text())
   })
-  await p.goto('/')
+  await p.goto('/#lab')
   const canvas = p.locator('.scene canvas')
   await expect(canvas).toHaveAttribute('data-assembly', 'closed', { timeout: 15000 })
   const matrix = await canvas.getAttribute('data-positions')
@@ -84,7 +84,7 @@ test('M01 · fallback when GPU unavailable', async ({ page: p }) => {
       return type.startsWith('webgl') ? null : Reflect.apply(get, this, [type, ...args])
     } as typeof get
   })
-  await p.goto('/')
+  await p.goto('/#lab')
   await button(p, 'Открыть карту 2D').click()
   await expect(p.getByTestId('map')).toBeVisible()
   await p.getByTestId('response').click()
