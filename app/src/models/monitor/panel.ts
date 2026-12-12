@@ -2,8 +2,8 @@ import {check} from '../../domain'
 import {sameRun,pixel,point,triplet,channels,type Mode,type Run,type PixelRef,type RGB} from '../../domain/data'
 import type {Received,Payload,Frame} from '../../simulation/contracts'
 
-export const decode=(q:number)=>q<=0.04045?q/12.92:((q+0.055)/1.055)**2.4
-export const encode=(v:number)=>Math.round(255*(v<=0.0031308?12.92*v:1.055*v**(1/2.4)-0.055))
+import {decode,encode} from '../../domain/color'
+export {decode,encode}
 const targets=Float64Array.from({length:256},(_,i)=>decode(i/255))
 export const luminance=([r,g,b]:RGB)=>0.2126390058715104*r+0.7151686787677559*g+0.0721923153607337*b
 export function decay(dt:bigint,tau:bigint){

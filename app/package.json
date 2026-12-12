@@ -7,13 +7,24 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.core.json && tsc -p tsconfig.json",
     "test": "vitest run tests",
+    "test:e2e": "playwright test",
+    "bench": "vitest run bench/performance.test.ts --reporter=verbose --disableConsoleIntercept --no-cache",
     "build": "vite build",
     "dev": "vite"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "prettier": "3.8.1",
     "typescript": "5.9.3",
     "vite": "8.0.10",
-    "vitest": "4.1.5",
-    "@types/node": "24.10.1"
+    "vitest": "4.1.5"
+  },
+  "dependencies": {
+    "lucide-react": "0.577.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   }
 }

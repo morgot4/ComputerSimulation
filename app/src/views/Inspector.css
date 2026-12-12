@@ -1,0 +1,257 @@
+.inspector {
+  --ip-muted: #98a8bb;
+  --ip-line: #27313e;
+  --ip-ink: #edf2f7;
+  --ip-accent: #5de1c4;
+  --ip-num: Consolas, monospace;
+  font:
+    13px/1.4 'Segoe UI',
+    sans-serif;
+  color: var(--ip-ink);
+  background: #11171f;
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+}
+.inspector,
+.inspector * {
+  box-sizing: border-box;
+}
+.inspector .ip-title,
+.inspector h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--ip-ink);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+}
+.inspector .ip-title {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--ip-line);
+  font-size: 14px;
+  background: transparent;
+}
+.inspector .ip-title svg,
+.inspector h3 svg {
+  color: var(--ip-accent);
+}
+.inspector h3 {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.inspector .ip-body,
+.inspector .ip-editor {
+  padding: 13px 15px;
+}
+.inspector .ip-address,
+.inspector .ip-fields,
+.inspector .ip-actions,
+.inspector .ip-light,
+.inspector .ip-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.inspector .ip-fields,
+.inspector .ip-channels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.inspector label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--channel, var(--ip-muted));
+  padding: 0 8px;
+  background: #0b1118;
+  border: 1px solid #303c4c;
+  font: 600 12px var(--ip-num);
+  border-radius: 6px;
+  min-width: 0;
+}
+.inspector label:focus-within,
+.inspector button:focus-visible,
+.inspector summary:focus-visible {
+  outline: 2px solid var(--ip-accent);
+  outline-offset: 2px;
+}
+.inspector label input {
+  text-align: right;
+  font: 14px var(--ip-num);
+  color: var(--ip-ink);
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  width: 100%;
+  height: 30px;
+  min-width: 0;
+  appearance: textfield;
+}
+.inspector input::-webkit-inner-spin-button,
+.inspector input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.inspector .ip-R {
+  --channel: #ff8587;
+}
+.inspector .ip-G {
+  --channel: #69e8a3;
+}
+.inspector .ip-B {
+  --channel: #78afff;
+}
+.inspector button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  color: var(--ip-ink);
+  font:
+    500 13px 'Segoe UI',
+    sans-serif;
+  background: #1b2531;
+  border: 1px solid #314052;
+  border-radius: 6px;
+  padding: 4px;
+  cursor: pointer;
+}
+.inspector button:hover {
+  border-color: var(--channel, var(--ip-accent));
+  background: #253442;
+}
+.inspector .ip-channels {
+  margin: 12px 0 8px;
+}
+.inspector .ip-channels button {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  gap: 5px 0;
+  height: auto;
+  padding: 4px 4px 6px;
+  font: 13px var(--ip-num);
+  background: #121a23;
+  color: var(--ip-muted);
+}
+.inspector .ip-channels button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--channel) 10%, #11171f);
+  color: var(--ip-ink);
+  border-color: var(--channel);
+}
+.inspector .ip-channels b {
+  color: var(--channel);
+}
+.inspector .ip-channels i {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 28px;
+  border-radius: 3px;
+}
+.inspector .ip-output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ip-muted);
+  font-size: 12px;
+}
+.inspector .ip-output i {
+  border-radius: 4px;
+  flex: 1;
+  height: 25px;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+}
+.inspector .ip-output strong {
+  font: 600 13px var(--ip-num);
+  color: var(--ip-ink);
+}
+.inspector dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px;
+  margin: 13px 0 8px;
+}
+.inspector dt {
+  color: var(--ip-muted);
+}
+.inspector dd {
+  margin: 0;
+  text-align: right;
+  font: 14px var(--ip-num);
+}
+.inspector dd:last-child {
+  color: var(--ip-accent);
+}
+.inspector summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ip-accent);
+  font-size: 12px;
+  min-height: 24px;
+}
+.inspector details[open] svg {
+  transform: rotate(180deg);
+}
+.inspector .ip-proof {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ip-muted);
+}
+.inspector .ip-proof p {
+  margin: 6px 0;
+}
+.inspector .ip-proof a {
+  color: var(--ip-accent);
+}
+.inspector .ip-proof code {
+  font: 12px/1.6 var(--ip-num);
+  color: var(--ip-ink);
+  overflow-wrap: anywhere;
+}
+.inspector .ip-editor {
+  border-top: 1px solid var(--ip-line);
+}
+.inspector .ip-actions,
+.inspector .ip-light {
+  margin-top: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 36%);
+}
+.inspector .ip-primary {
+  background: var(--ip-accent);
+  color: #082720;
+  border: 0;
+  font-weight: 600;
+}
+.inspector .ip-primary:hover {
+  background: #80edd6;
+}
+.inspector .ip-light svg {
+  flex: none;
+}
+.inspector .ip-forecast,
+.inspector [role='alert'] {
+  margin-top: 12px;
+  font:
+    12px/1.55 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ip-muted);
+  overflow-wrap: anywhere;
+}
+.inspector .ip-forecast strong {
+  font-weight: 600;
+  color: var(--ip-ink);
+}
+.inspector [role='alert'] {
+  color: #ffb29c;
+}

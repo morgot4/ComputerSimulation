@@ -29,3 +29,9 @@
 - V02, V03 DONE · [03 · 1A · V02, V03](sessions/2026-12-12-phase-1.md). Далее V04.
 
 - V04–V07 DONE · [04 · 1A · V04–V07](sessions/2026-12-12-phase-1.md). Далее V08.
+
+- V08, V09 DONE · [05 · 1A · V08–V09](sessions/2026-12-12-phase-1.md). Далее V10.
+
+- V10–V12 DONE · [07 · 1A · V10–V12 DONE](sessions/2026-12-12-phase-1.md). Далее M00.
+
+- M00 DONE · [08 · 1B · M00 DONE](sessions/2026-12-12-phase-1.md). Далее M01.
