@@ -1,12 +1,88 @@
-.scene{position:absolute;inset:0;background:radial-gradient(ellipse at 42% 42%,#354963,#172635 55%,#0d151e);isolation:isolate}
-.scene canvas{cursor:grab}
-.scene canvas:active{cursor:grabbing}
-.tools,.note,.physical,.lost{position:absolute;color:#c9d8e6;font-size:12px}
-.tools{top:12px;left:14px;display:flex;gap:4px;flex-wrap:wrap}
-.tools button{background:#121c27de;padding:5px 8px}
-.tools .explode{color:#69e6cb;border-color:#427f76}
-.note,.physical{bottom:10px;left:12px;background:#09121bd6;border-radius:4px;padding:4px 8px;pointer-events:none}
-.physical{left:auto;right:12px;font:11px/1.6 var(--mono)}
-.lost{top:45%;left:10%;background:#151c27;padding:10px}
-@media(max-width:1250px){.physical{display:none}.tools button{padding:4px 6px}}
-@media(max-width:550px){.tools{left:5px;top:6px;gap:2px}.tools button{font-size:11px}.note{font-size:11px;bottom:4px}}
+.scene {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 42% 42%, #354963, #172635 55%, #0d151e);
+  isolation: isolate;
+}
+.scene canvas {
+  cursor: grab;
+}
+.scene canvas:active {
+  cursor: grabbing;
+}
+.tools,
+.note,
+.physical,
+.lost {
+  position: absolute;
+  color: #c9d8e6;
+  font-size: 12px;
+}
+.tools {
+  top: 12px;
+  left: 14px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tools button {
+  background: #121c27de;
+  padding: 5px 8px;
+}
+.tools .explode {
+  color: #69e6cb;
+  border-color: #427f76;
+}
+.note,
+.physical {
+  bottom: 10px;
+  left: 12px;
+  background: #09121bd6;
+  border-radius: 4px;
+  padding: 4px 8px;
+  pointer-events: none;
+}
+.physical {
+  left: auto;
+  right: 12px;
+  font: 11px/1.6 var(--mono);
+}
+.lost {
+  top: 45%;
+  left: 10%;
+  background: #151c27;
+  padding: 10px;
+}
+@media (max-width: 1250px) {
+  .physical {
+    display: none;
+  }
+  .tools button {
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 550px) {
+  .tools {
+    left: 5px;
+    top: 6px;
+    gap: 2px;
+  }
+  .tools button {
+    font-size: 11px;
+  }
+  .note {
+    font-size: 11px;
+    bottom: 4px;
+  }
+}
+.lab[data-pending] .scene canvas {
+  visibility: hidden;
+}
+.lab[data-pending] .scene:not(:has(.lost, .magnify))::after {
+  content: 'Обновление сцены…';
+  position: absolute;
+  inset: 48% 0 auto;
+  text-align: center;
+  color: #b8c6d6;
+  pointer-events: none;
+}

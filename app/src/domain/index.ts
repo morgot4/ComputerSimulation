@@ -4,7 +4,11 @@ export function check(ok: unknown, code: string, path = code): asserts ok {
   if (!ok) throw new Fault(code, path)
 }
 export class Fault extends Error {
-  constructor(readonly code: string, readonly path: string, readonly detail = path) {
+  constructor(
+    readonly code: string,
+    readonly path: string,
+    readonly detail = path,
+  ) {
     super(code + ' (' + detail + ')')
   }
 }

@@ -37,3 +37,5 @@
 - M00 DONE · [08 · 1B · M00 DONE](sessions/2026-12-12-phase-1.md). Далее M01.
 
 - M01–M03 DONE · [10 · 1B · M01–M03 DONE](sessions/2026-12-12-phase-1.md). Далее M04.
+
+- M04–M05 DONE · [12 · 1B · M04–M05, независимое ревью](sessions/2026-12-12-phase-1.md). Далее M06.

@@ -64,8 +64,8 @@ function Formula({ s }: { s: Snapshot }) {
       </summary>
       <div className="ip-proof">
         <p>
-          Код {state.held[ch]} переводится в линейную цель a = {decimal(state.targetLinear[ch])} по
-          sRGB. Уровень ячейки меняется постепенно.
+          Код {state.held[ch]} переводится в линейную цель a = {decimal(state.targetLinear[ch])} по sRGB.
+          Уровень ячейки меняется постепенно.
         </p>
         <code>
           s = a + (s₀ − a) × k<br />k = exp(−Δt / τ)
@@ -73,8 +73,8 @@ function Formula({ s }: { s: Snapshot }) {
         {segment ? (
           <>
             <p>
-              Прошло {decimal((Number(s.tick - segment.write.latch) * 1000) / Number(mode.clock))}{' '}
-              мс с изменения цели на такте {String(segment.write.latch)}. В тот момент s₀ ={' '}
+              Прошло {decimal((Number(s.tick - segment.write.latch) * 1000) / Number(mode.clock))} мс с
+              изменения цели на такте {String(segment.write.latch)}. В тот момент s₀ ={' '}
               {decimal(segment.before)}.
             </p>
             <code>
@@ -87,11 +87,10 @@ function Formula({ s }: { s: Snapshot }) {
         )}
         <p>Подсветка B умножает уровень. Для плашки результат снова кодируется в sRGB.</p>
         <code>
-          {decimal(state.backlight)} × {decimal(state.level[ch])} ≈{' '}
-          {decimal(state.outputLinear[ch])}
+          {decimal(state.backlight)} × {decimal(state.level[ch])} ≈ {decimal(state.outputLinear[ch])}
         </code>
         <p>
-          Учебная модель. τ = {(Number(s.tau) * 1000) / Number(mode.clock)} мс. Порядок полос
+          Учебная модель {s.profile}. τ = {(Number(s.tau) * 1000) / Number(mode.clock)} мс. Порядок полос
           условный. Напряжение на ячейке в вольтах и абсолютная яркость в кд/м² неизвестны.
         </p>
         <a
@@ -196,6 +195,16 @@ function Editor({ s, lab }: Props) {
       </form>
       {error && <div role="alert">{error}</div>}
       {s.forecast && <Forecast s={s} />}
+      {s.previousForecasts.map((v) => (
+        <div key={v.seq} className="ip-forecast">
+          Ввод {String(v.applied)} ·{' '}
+          {v.ready === null
+            ? 'заменён до готовности'
+            : v.latch === null
+              ? 'готовность ' + v.ready + ', до панели не дошёл'
+              : 'запись ' + v.latch}
+        </div>
+      ))}
     </div>
   )
 }
@@ -243,6 +252,9 @@ export function Inspector({ s, lab }: Props) {
         Инспектор пикселя
       </header>
       <div className="ip-body">
+        {s.focus.scope === 'device' && (
+          <p className="warning">{s.trace.gaps[0]} Ниже показан расчёт модели.</p>
+        )}
         <Address key={s.run} s={s} lab={lab} />
         <div role="group" aria-label="Канал субпикселя" className="ip-channels">
           {channels.map((i) => (

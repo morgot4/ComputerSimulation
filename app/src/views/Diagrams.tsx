@@ -71,8 +71,7 @@ function Timing({ s, lab }: Props) {
         из {max}
       </div>
       <small>
-        Логические уровни входного растра. DE восстанавливается из потока, отдельной пары DE в HDMI
-        нет.
+        Логические уровни входного растра. DE восстанавливается из потока, отдельной пары DE в HDMI нет.
       </small>
     </section>
   )
@@ -152,16 +151,16 @@ function Circuit({ s, lab }: Props) {
         </p>
       ) : desk ? (
         <p>
-          После I/F <strong>пунктир</strong> указывает на неизвестную обработку. Шлейф FFC
-          подтверждён, в N03 встречаются и EDP, и LVDS.{' '}
+          После I/F <strong>пунктир</strong> указывает на неизвестную обработку. Шлейф FFC подтверждён, в
+          N03 встречаются и EDP, и LVDS.{' '}
           {s.focus.scope === 'model'
             ? 'Учебная гипотеза identity-row-v1 сохраняет код и порядок строк без добавочной задержки.'
             : 'Связь с фактической записью в панель не установлена.'}
         </p>
       ) : (
         <p>
-          U1 восстанавливает RGB. QE0…7 → B, QE8…15 → G, QE16…23 → R. На плате R6…R11 ведут к J1,
-          через R12 идут DE, ODCK, HSYNC и VSYNC. Аппаратные задержки не измерены.
+          U1 восстанавливает RGB. QE0…7 → B, QE8…15 → G, QE16…23 → R. На плате R6…R11 ведут к J1, через
+          R12 идут DE, ODCK, HSYNC и VSYNC. Аппаратные задержки не измерены.
         </p>
       )}
       <Timing s={s} lab={lab} />
@@ -271,12 +270,7 @@ function Section({ s, lab }: Props) {
                   />
                   <path d="M0 17H144L196 0v6L144 23H0Z" fill={ink} fillOpacity=".42" stroke={ink} />
                   {Array.from({ length: 10 }, (_, j) => (
-                    <path
-                      key={j}
-                      stroke={ink}
-                      d={'M' + (7 + j * 14) + ' 17l52 -17'}
-                      opacity=".65"
-                    />
+                    <path key={j} stroke={ink} d={'M' + (7 + j * 14) + ' 17l52 -17'} opacity=".65" />
                   ))}
                   <text x="202" y="13" fill={layer === i ? 'white' : ink}>
                     {i + 1}
@@ -314,8 +308,8 @@ function Section({ s, lab }: Props) {
         <strong>{selected[0]}</strong> · {selected[1]}
       </div>
       <p>
-        Сечение типового ЖК. Пунктир показывает направление света без расчёта потерь по слоям.
-        Порядок и толщина слоёв условны. Оптические оси и параметры реальной панели неизвестны.
+        Сечение типового ЖК. Пунктир показывает направление света без расчёта потерь по слоям. Порядок и
+        толщина слоёв условны. Оптические оси и параметры реальной панели неизвестны.
       </p>
       <a target="_blank" rel="noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6060049/">
         P03 · принципы работы ЖК
@@ -385,12 +379,7 @@ function Charge() {
         </g>
         <path d="M278 31H498M278 123H498M278 31V123" fill="none" stroke="#637994" />
         <polyline points={curve} stroke="#5de1c4" fill="none" strokeWidth="2.5" />
-        <path
-          d={'M278 ' + y + 'H' + x + 'V123'}
-          stroke="#ffbb74"
-          strokeDasharray="4 3"
-          fill="none"
-        />
+        <path d={'M278 ' + y + 'H' + x + 'V123'} stroke="#ffbb74" strokeDasharray="4 3" fill="none" />
         <circle cx={x} cy={y} r={4} fill="#ffbb74" />
       </svg>
       <label className="dg-row dg-slider">
@@ -407,13 +396,13 @@ function Charge() {
         <output data-testid="rc-fraction">{fmt(100 * fraction, 2)} %</output>
       </label>
       <div className="dg-detail">
-        <code>1 − exp(−t / RC)</code> · доля пути от начального напряжения к заданному столбцом.
-        После отключения TFT ёмкость удерживает заряд с возможными утечками.
+        <code>1 − exp(−t / RC)</code> · доля пути от начального напряжения к заданному столбцом. После
+        отключения TFT ёмкость удерживает заряд с возможными утечками.
       </div>
       <p>
-        Отдельный учебный опыт при постоянных R и C. Ползунок меняет длительность проводимости ключа
-        в единицах RC. Оптическая τ относится к другому процессу. Из кода RGB нельзя определить
-        вольты, ёмкость и время зарядки этой панели.
+        Отдельный учебный опыт при постоянных R и C. Ползунок меняет длительность проводимости ключа в
+        единицах RC. Оптическая τ относится к другому процессу. Из кода RGB нельзя определить вольты,
+        ёмкость и время зарядки этой панели.
       </p>
       <a target="_blank" rel="noreferrer" href="https://circuits.mit.edu/F25/psets/04/rc_tutorial">
         P11 · RC-цепь
@@ -450,11 +439,7 @@ function Optics({ s, lab }: Props) {
       </div>
       {rc ? <Charge /> : <Section s={s} lab={lab} />}
       {' · '}
-      <a
-        target="_blank"
-        rel="noreferrer"
-        href="https://www.ti.com/lit/wp/ssay003/ssay003.pdf#page=5"
-      >
+      <a target="_blank" rel="noreferrer" href="https://www.ti.com/lit/wp/ssay003/ssay003.pdf#page=5">
         P01 · схема ячейки
       </a>
     </>
